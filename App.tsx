@@ -11,6 +11,9 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import Navigation from './src/navigation/navigation';
+import { SavedProvider } from './src/context/SavedContext';
+import { ThemeProvider } from './src/context/ThemeContext';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -18,21 +21,12 @@ function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <ThemeProvider>
+        <SavedProvider>
+          <Navigation />
+        </SavedProvider>
+      </ThemeProvider>
     </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
   );
 }
 

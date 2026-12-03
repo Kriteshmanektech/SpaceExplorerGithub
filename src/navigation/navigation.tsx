@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { DetailsScreen, ExploreScreen, SavedScreen, TodayScreen } from '../screens'
 import { Apod } from '../types'
+import TabBar from '../components/TabBar'
 
 export type RootStack = {
     Tabs: undefined;
@@ -26,7 +27,7 @@ const Tabs = () => {
     )
 }
 
-const navigation = () => {
+const Navigation = () => {
     return (
         <NavigationContainer>
             <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -37,4 +38,4 @@ const navigation = () => {
     )
 }
 
-export default navigation
+export default Navigation
