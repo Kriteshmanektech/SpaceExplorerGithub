@@ -5,7 +5,7 @@ import { getApods, errorText } from '../api/nasa';
 import { Apod } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { font } from '../theme';
-import { daysAgo, dayMonth, shortDate, greeting, factsOf } from '../utils';
+import { daysAgo, dayMonth, shortDate, greeting, glanceOf } from '../utils';
 import Header from '../components/Header';
 import FastImage from '../components/FastImage';
 import Card from '../components/Card';
@@ -126,7 +126,7 @@ export default function TodayScreen() {
 
         <View 
           style={{ paddingHorizontal: 10 }}>
-          {factsOf(today).length > 0 && (<>{title('At a glance')}<Distance apod={today} /></>)}
+          {glanceOf(today).length > 0 && (<>{title('At a glance')}<Distance apod={today} /></>)}
 
           {/* {title('The story')} */}
           <View style={{ padding: 8, marginTop: 15 }}>
@@ -147,7 +147,7 @@ export default function TodayScreen() {
               <Text allowFontScaling={false} style={{ color: c.onAccent, fontFamily: font.body, fontSize: 13, textAlign: 'center' }}>{`Read The full story ->`}</Text>
             </TouchableOpacity>
 
-            <View style={{}}><IconButton apod={today} ActiveIconName="heart" InactiveIconName="heart-outline" /></View>
+            <View style={{}}><IconButton apod={today} ActiveIconName="bookmark" InactiveIconName="bookmark-outline" /></View>
 
 
           </View>

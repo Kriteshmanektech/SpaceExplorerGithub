@@ -31,41 +31,28 @@ nasa.interceptors.response.use(
 );
 
 
-export const toLegacy = (iso: string) => iso.slice(2).replace(/-/g, '');
+export const toLegacy = (date: string) => date.slice(2).replace(/-/g, '');
 
 
-const sized = (url: string, width: number) => {
-    if (!url) return null;
-    if (!url.includes('/dynamicimage/')) return url;
-    return `${url.split('?')[0]}?w=${width}&fit=clip`;
-}
 
-// mp4 <source> or embed <iframe> inside basic_html
-const videoOf = (html: string) => {
-    const m = html.match(/<source[^>]+src="([^"]+)"/i) ?? html.match(/<iframe[^>]+src="([^"]+)"/i);
-    return m ? m[1] : null;
-}
 
 const toApod = (r: RawApod): Apod => {
     const explanation = stripHtml(r.explanation)
         .replace(/\s*Tomorrow'?s picture:.*$/i, '') // trailing "Tomorrow's picture: …" teaser
         .trim();
-    const credit = stripHtml(r.credit || r.copyright).replace(/^(image\s+)?credits?:\s*/i, '') || '';
     const isVideo = r.media_type !== 'image';
     return {
         id: r.date,
         date: r.date,
         title: stripHtml(r.title),
         explanation,
-        credit,
         isVideo,
-        imageUrl: sized(r.hdurl, 1200),
+        imageUrl: r.hdurl,
         hdUrl: r.hdurl || null,
-        videoUrl: isVideo ? videoOf(r.basic_html ?? '') : null,
         pageUrl: r.permalink || r.url || null,
         subject: deriveSubject(`${r.title} ${explanation}`),
-        telescope: deriveTelescope(`${credit} ${explanation}`),
-        distance: deriveDistance(explanation),
+        telescope: null,
+        distance: null,
     };
 }
 

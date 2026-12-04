@@ -5,7 +5,7 @@ import Ionicons from '@react-native-vector-icons/ionicons';
 const FastImage = ({apod, style}: {apod: any; style: StyleProp<ImageStyle>}) => {
     if (!apod.imageUrl) {
         return (
-            <View style={[style as any, { backgroundColor: '#1C1E3A', alignItems: 'center', justifyContent: 'center' }]}>
+            <View style={[style as any, styles.iconView]}>
                 <Ionicons name="play-circle-outline" size={40} color={'white'} />
             </View>
         );
@@ -15,4 +15,11 @@ const FastImage = ({apod, style}: {apod: any; style: StyleProp<ImageStyle>}) => 
 
 export default FastImage
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+    iconView: 
+        { 
+            backgroundColor: '#1C1E3A', 
+            alignItems: 'center', 
+            justifyContent: 'center' 
+        }
+})
