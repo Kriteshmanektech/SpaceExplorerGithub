@@ -20,11 +20,10 @@ const TabBar = ({state, navigation}: BottomTabBarProps) => {
             return (
                 <Pressable key={route.key} onPress={() => navigation.navigate(route.name)} style={{flex:1, borderRadius: 26, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap:7, backgroundColor: isFocused ? 'rgba(0,0,255,0.1)' : 'transparent'}}>
                     <Ionicons name={ICONS[route.name]} size={24} color={isFocused ? 'blue' : 'gray'} />
-                    {isFocused ? <Text style={{color: 'blue', fontSize: 14}}>{route.name}</Text> : null}
+                    {isFocused ? <Text allowFontScaling={false} style={{color: 'blue', fontSize: 14}}>{route.name}</Text> : null}
                 </Pressable>
             );
-        })};
-            
+        })}
     </View>
   )
 }
