@@ -60,7 +60,7 @@ export default function ExploreScreen() {
   if (error) return <ErrorView message={error} onRetry={() => { setLoading(true); load(); }} />;
 
   const days = items.slice(0, 6);
-  const selected = days.find((d) => d.id === selectedId) ?? days[0];
+  const selected = days[0];
   const rest = items.filter((a) => a.id !== selected?.id);
   const list = rest.filter((a) => filter === 'All' || a.subject === filter);
 
@@ -69,6 +69,7 @@ export default function ExploreScreen() {
     acc[a.subject] = (acc[a.subject] ?? 0) + 1;
     return acc;
   }, { All: rest.length });
+
   const open = (item: Apod) => nav.navigate('Details', { item });
 
   const header = (

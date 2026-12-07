@@ -9,7 +9,7 @@ export type RawApod = {
     hdurl: string;             
 }
 
-export type Subject = 'Nebula' | 'Galaxy' | 'Cluster' | 'Deep field';
+export type Subject = 'Nebula' | 'Galaxy' | 'Cluster' | 'Deep field' | 'Other';
 
 export type Apod = {
     id: string;
