@@ -29,11 +29,3 @@ export const dark: typeof light = {
 };
 
 export type Colors = typeof light;
-
-export const font = {
-    display: 'BricolageGrotesque-ExtraBold',
-    bold: 'BricolageGrotesque-Bold',
-    semi: 'BricolageGrotesque-SemiBold',
-    body: 'BricolageGrotesque-Regular',
-    serif: 'Newsreader-Regular',
-};

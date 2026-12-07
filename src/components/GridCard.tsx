@@ -2,12 +2,10 @@ import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { Apod } from '../types';
 import { useTheme } from '../context/ThemeContext';
-import { font } from '../theme';
 import { shortDate, metaLine } from '../utils';
 import Card from './Card';
 import FastImage from './FastImage';
 
-// Vertical tile for 2-column grids: square image on top, text below.
 const GridCard = ({ apod, onPress, width, right }: { apod: Apod; onPress: () => void; width: number; right?: React.ReactNode }) => {
     const { c } = useTheme();
     const imageSize = width - 16; // card padding 8 on each side
@@ -16,8 +14,8 @@ const GridCard = ({ apod, onPress, width, right }: { apod: Apod; onPress: () => 
             <Pressable onPress={onPress}>
                 <FastImage apod={apod} style={{ width: imageSize, height: width + 50, borderRadius: 16 }} />
                 <View style={{ paddingHorizontal: 4, paddingTop: 8, paddingBottom: 4 }}>
-                    <Text allowFontScaling={false} style={{ color: c.muted, fontFamily: font.body, fontSize: 11.5 }}>{shortDate(apod.date)} <View style={{ height: 3, width: 3, borderRadius: 3, backgroundColor: c.muted }} /> {metaLine(apod)}</Text>
-                    <Text allowFontScaling={false} numberOfLines={2} style={{ color: c.text, fontFamily: font.bold, fontSize: 14.5, minHeight: 36 }}>{apod.title}</Text>
+                    <Text allowFontScaling={false} style={{ color: c.muted, fontSize: 11.5 }}>{shortDate(apod.date)} <View style={{ height: 3, width: 3, borderRadius: 3, backgroundColor: c.muted }} /> {metaLine(apod)}</Text>
+                    <Text allowFontScaling={false} numberOfLines={2} style={{ color: c.text, fontSize: 14.5, minHeight: 36 }}>{apod.title}</Text>
                 </View>
             </Pressable>
 

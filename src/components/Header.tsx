@@ -3,7 +3,6 @@ import { View, Text, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { useTheme } from '../context/ThemeContext';
-import { font } from '../theme';
 
 const Header = ({ small, title }: { small: string; title: string }) => {
     const { c, isDark, toggle } = useTheme();
@@ -11,8 +10,8 @@ const Header = ({ small, title }: { small: string; title: string }) => {
     return (
         <View style={{ paddingTop: insets.top, height: insets.top + 74, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <View>
-                <Text allowFontScaling={false} style={{ color: c.muted, fontFamily: font.body, fontSize: 13 }}>{small}</Text>
-                <Text allowFontScaling={false} style={{ color: c.text, fontFamily: font.display, fontSize: 24 }}>{title}</Text>
+                <Text allowFontScaling={false} style={{ color: c.muted,  fontSize: 13 }}>{small}</Text>
+                <Text allowFontScaling={false} style={{ color: c.text, fontSize: 24 }}>{title}</Text>
             </View>
             <Pressable onPress={toggle} accessibilityLabel="Switch light or dark mode"
                 style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.card, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' }}>
