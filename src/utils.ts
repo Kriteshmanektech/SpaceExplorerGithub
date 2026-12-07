@@ -24,6 +24,15 @@ export const daysAgo = (n: number) => shiftDate(toDate(new Date()), -n);
 
 export const dayMonth = (date: string) => asDate(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });   // 16 Nov
 export const shortDate = (date: string) => asDate(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); // Mon 16 Nov
+export const weekdayDate = (date: string) => asDate(date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', ''); // Mon 16 Nov
+export const dayParts = (date: string) => {
+    const d = asDate(date);
+    return {
+        weekday: d.toLocaleDateString('en-GB', { weekday: 'short' }),  // Mon
+        day: d.getDate(),                                                // 16
+        month: d.toLocaleDateString('en-GB', { month: 'short' }),      // Nov
+    };
+};
 export const longDate = (date: string) => asDate(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });  // 16 November 2026
 
 export function greeting() {
