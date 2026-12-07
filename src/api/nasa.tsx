@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { stripHtml, deriveSubject, deriveTelescope, deriveDistance } from '../utils';
+import { stripHtml, deriveSubject} from '../utils';
 import { Apod, RawApod } from '../types';
 
 // APOD Basic JSON (science.nasa.gov). Public, no API key.

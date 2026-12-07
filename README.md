@@ -95,3 +95,18 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+
+Here is details Space Explore Project
+
+We are using MVM architecture for setup the api and screen and handle the component.
+we setup UI/UX for Today Screen and Explore and saved screen and handle it. also setup the functionality for today date Space detail and image show and other 6 detail setup below in horizontal and after we create a detail screen to setup the detail screen open and handle it. and also handle full screen.
+
+there is old api which is deprecated so find new url base on details
+API: https://science.nasa.gov/wp-json/wp/v2
+
+this api we have use and handle with start_date to end_date handle with pagination also. anf there is no add distance and telescope for the used so i have used only subject.
+
+nasa api we have use limited field as needed into this project.
+
+also setup the dark mode and light mode from our side.
