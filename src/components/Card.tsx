@@ -4,7 +4,13 @@ import { useTheme } from '../context/ThemeContext';
 
 const Card = ({ style, ...rest }: ViewProps) => {
     const { c } = useTheme();
-    return <View {...rest} style={[{ backgroundColor: c.card, borderWidth: 1, borderColor: c.border, borderRadius: 22 }, style]} />;
+    return <View 
+        {...rest} 
+        style={[{ 
+            backgroundColor: c.card, 
+            borderWidth: 1, 
+            borderColor: c.border, 
+            borderRadius: 22 }, style]} />;
 }
 
 export default Card

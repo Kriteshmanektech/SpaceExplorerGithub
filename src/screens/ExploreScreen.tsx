@@ -77,19 +77,55 @@ export default function ExploreScreen() {
       <Header small="Browse the archive" title="Explore" />
 
       {/* subject filter */}
-      <Text allowFontScaling={false} style={{ color: c.text,  fontSize: 18, marginTop: 26, marginBottom: 12, marginHorizontal: 20 }}>Filter by subject</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingBottom: 14 }}>
+      <Text 
+        allowFontScaling={false} 
+        style={{ 
+          color: c.text,  
+          fontSize: 18, 
+          marginTop: 26, 
+          marginBottom: 12, 
+          marginHorizontal: 20 
+          }}>
+            Filter by subject
+          </Text>
+      <ScrollView 
+        horizontal 
+        showsHorizontalScrollIndicator={false} 
+        contentContainerStyle={{ 
+          gap: 8, 
+          paddingHorizontal: 20, 
+          paddingBottom: 14 
+        }}>
         {FILTERS.map((f) => {
           const on = f === filter;
           return (
             <Pressable key={f} onPress={() => setFilter(f)}
               style={{
-                height: 40, paddingHorizontal: 16, borderRadius: 999, justifyContent: 'center', borderWidth: 1,
-                borderColor: on ? c.accent : c.border, backgroundColor: on ? c.accent : c.card,
-                flexDirection: 'row', alignItems: 'center', gap: 6
+                height: 40, 
+                paddingHorizontal: 16, 
+                borderRadius: 999, 
+                justifyContent: 'center', 
+                borderWidth: 1,
+                borderColor: on ? c.accent : c.border, 
+                backgroundColor: on ? c.accent : c.card,
+                flexDirection: 'row', 
+                alignItems: 'center', 
+                gap: 6
               }}>
-              <Text allowFontScaling={false} style={{ color: on ? c.onAccent : c.text,  fontSize: 14 }}>{f}</Text>
-              <Text allowFontScaling={false} style={{ color: on ? c.onAccent : c.muted, opacity: on ? 0.8 : 1,  fontSize: 12.5 }}>
+              <Text 
+                allowFontScaling={false} 
+                style={{ 
+                  color: on ? c.onAccent : c.text,  
+                  fontSize: 14 }}>
+                    {f}
+                </Text>
+              <Text 
+                allowFontScaling={false} 
+                style={{ 
+                  color: on ? c.onAccent : c.muted, 
+                  opacity: on ? 0.8 : 1,  
+                  fontSize: 12.5 
+                }}>
                 {counts[f] ?? 0}
               </Text>
             </Pressable>
@@ -106,18 +142,41 @@ export default function ExploreScreen() {
       data={list}
       numColumns={2}
       keyExtractor={(a) => a.id}
-      columnWrapperStyle={{ paddingHorizontal: 20, gap: 12, marginBottom: 12 }}
-      ListHeaderComponent={header}
-      ListFooterComponent={loadingMore ? <ActivityIndicator color={c.accent} style={{ marginVertical: 16 }} /> : undefined}
-      onEndReachedThreshold={0.5}
-      onEndReached={loadMore}
       renderItem={({ item }) => (
-        <GridCard apod={item} width={tileWidth} onPress={() => open(item)} right={
-          <Pressable onPress={() => toggleSave(item)} accessibilityLabel="Remove from saved" style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name={isSaved(item.id) ? "bookmark" : "bookmark-outline"} size={22} color={c.heart} />
+        <GridCard 
+          apod={item} 
+          width={tileWidth} 
+          onPress={() => open(item)} 
+          right={
+            <Pressable 
+            onPress={() => toggleSave(item)} 
+            accessibilityLabel="Remove from saved" 
+            style={{ 
+              width: 44, 
+              height: 44, 
+              alignItems: 'center', 
+              justifyContent: 'center' }}>
+            <Ionicons 
+              name={isSaved(item.id) ? "bookmark" : "bookmark-outline"} size={22} 
+              color={c.heart} />
           </Pressable>
         } />
       )}
+      columnWrapperStyle={{ 
+        paddingHorizontal: 20, 
+        gap: 12, 
+        marginBottom: 12 
+      }}
+      ListHeaderComponent={header}
+      ListFooterComponent={loadingMore ? 
+      <ActivityIndicator 
+        color={c.accent} 
+        style={{ 
+          marginVertical: 16 
+        }} /> : undefined}
+      onEndReachedThreshold={0.5}
+      onEndReached={loadMore}
+      
     />
   );
 }
